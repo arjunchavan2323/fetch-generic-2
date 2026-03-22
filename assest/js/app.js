@@ -221,10 +221,14 @@ function onpostupdate(eve){
     makeapicall(update_url, 'PATCH', updatesobj)
 
     .then(res => {
+        postform.reset()
         tooglespinner(false)
         let col=document.getElementById(update_id)
         col.querySelector('.card-header h6').innerText=res.title
-        col.querySelector('.card-body p').innerText=res.body
+        col.querySelector('.card-body p').innerText=res.body,
+        updatebtn.classList.add('d-none')
+        submitbtn.classList.remove('d-none')
+
 
     })
 
